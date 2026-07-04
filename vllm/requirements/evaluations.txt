@@ -1,0 +1,32 @@
+# Dependencies for the TileSparse evaluation harness (evaluations/).
+# Pinned to the versions used to produce the paper results. These are only
+# needed to run the evaluations, not to serve the model.
+
+# Plotting
+matplotlib==3.11.0
+seaborn==0.13.2
+
+# LongBench metrics (evaluations/longbench/utils/LongBench/metrics.py)
+jieba==0.42.1
+fuzzywuzzy==0.18.0
+rouge==1.0.1
+python-Levenshtein==0.27.3
+
+# RULER dataset generation (evaluations/ruler/utils/tasks_impl/)
+nltk==3.9.4
+wonderwords==3.0.1
+html2text==2025.4.15
+bs4==0.0.2
+
+# Datasets and fast weight loading
+datasets==5.0.0
+fastsafetensors==0.3.2
+
+# Sparse-config hot reload. watchdog is optional: the SPARSE_QK_MLA backend
+# falls back to mtime polling when it is not installed, but installing it here
+# enables the zero-syscall file-watch path used during evaluation.
+watchdog==6.0.0
+
+# Utilities and tests
+tqdm==4.68.3
+pytest==9.1.1
