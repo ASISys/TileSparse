@@ -988,6 +988,13 @@ def enable_batch_invariant_mode():
     )
     torch.backends.cuda.preferred_blas_library(backend="cublaslt")
 
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    # NOTE: do not seed the global RNG here. Fixing torch.manual_seed would
+    # override the user's sampling seed for the whole process. Batch invariance
+    # only requires deterministic reduction order, not a fixed RNG state.
+
 
 def _read_vllm_batch_invariant() -> bool:
     val = os.getenv("VLLM_BATCH_INVARIANT", "0")
@@ -1012,6 +1019,7 @@ def override_envs_for_invariance(
         AttentionBackendEnum.FLASHINFER,
         AttentionBackendEnum.FLASH_ATTN_MLA,
         AttentionBackendEnum.TRITON_MLA,
+        AttentionBackendEnum.TILESPARSE_MLA,
         # Not yet supported MLA backends
         # AttentionBackendEnum.FLASHMLA,
         # AttentionBackendEnum.FLEX_ATTENTION,  # IMA issue

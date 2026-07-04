@@ -99,6 +99,8 @@ if current_platform.is_cuda_alike():
 elif current_platform.is_xpu():
     from vllm._ipex_ops import ipex_ops as ops
 
+from vllm.attention.attention_dump_context import attention_dump_context
+
 logger = init_logger(__name__)
 
 
@@ -1087,13 +1089,16 @@ class DeepseekV2MLAAttention(nn.Module):
             prefix,
         )
 
+        self.debug_layer_idx = int(prefix.split(".")[-2])
+
     def forward(
         self,
         positions: torch.Tensor,
         hidden_states: torch.Tensor,
         llama_4_scaling: torch.Tensor | None,
     ) -> torch.Tensor:
-        return self.mla_attn(positions, hidden_states, llama_4_scaling)
+        with attention_dump_context(layer_idx=self.debug_layer_idx):
+            return self.mla_attn(positions, hidden_states, llama_4_scaling)
 
 
 class DeepseekV2DecoderLayer(nn.Module):

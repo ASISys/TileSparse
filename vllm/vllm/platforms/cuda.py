@@ -56,6 +56,7 @@ def _get_backend_priorities(
                 AttentionBackendEnum.FLASHMLA,
                 AttentionBackendEnum.TRITON_MLA,
                 AttentionBackendEnum.FLASHMLA_SPARSE,
+                AttentionBackendEnum.TILESPARSE_MLA,
             ]
         else:
             return [
@@ -64,6 +65,7 @@ def _get_backend_priorities(
                 AttentionBackendEnum.FLASHINFER_MLA,
                 AttentionBackendEnum.TRITON_MLA,
                 AttentionBackendEnum.FLASHMLA_SPARSE,
+                AttentionBackendEnum.TILESPARSE_MLA,
             ]
     else:
         if device_capability.major == 10:
